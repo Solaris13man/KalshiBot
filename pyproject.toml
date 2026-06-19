@@ -1,0 +1,41 @@
+[project]
+name = "kalshi-bot"
+version = "0.1.0"
+description = "Model-based directional trading bot for Kalshi daily-high-temperature markets"
+readme = "deploy/README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "cryptography>=42.0",
+    "requests>=2.31",
+    "supabase>=2.4",
+    # Official Kalshi SDK is listed as a reference dependency. Our client.py
+    # wraps the REST surface directly so we own retries/observability, but the
+    # SDK's models can be adopted later behind the same thin interface.
+    "kalshi-python>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["kalshi_bot"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

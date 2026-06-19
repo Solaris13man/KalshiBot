@@ -1,0 +1,8 @@
+[Unit]
+Description=Ping healthcheck /fail when the bot service fails
+
+[Service]
+Type=oneshot
+User=kalshibot
+EnvironmentFile=/etc/kalshi-bot.env
+ExecStart=/bin/sh -c 'curl -fsS --max-time 5 "$HEALTHCHECK_URL/fail" || true'

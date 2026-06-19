@@ -1,0 +1,18 @@
+[Unit]
+Description=Kalshi weather trading bot (single run)
+After=network-online.target
+Wants=network-online.target
+OnFailure=kalshi-bot-fail.service
+
+[Service]
+Type=oneshot
+User=kalshibot
+WorkingDirectory=/opt/kalshi-bot
+EnvironmentFile=/etc/kalshi-bot.env
+ExecStart=/opt/kalshi-bot/.venv/bin/python -m kalshi_bot.main --once
+TimeoutStartSec=300
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/kalshi-bot
